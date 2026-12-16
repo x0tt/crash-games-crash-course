@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crash games vs NZ rules</title>
+<meta name="claude:search" content="Two playable crash-game demos on one page, using play credits only. Liftoff is a night-time rocket crash game with a rising multiplier curve, simulated live bets, two bet slots, auto-bet and auto cash-out. Balloonatic is a bright cartoon pump game where each pump raises the multiplier until the balloon pops. A short intro explains crash games, a responsible gambling note sits at the top, and a brief panel at the bottom lists why these designs are highly likely to be non-compliant under New Zealand online casino rules. Similar to Aviator-style crash games.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@700;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap">
+<style>
+/* Three worlds stacked: Liftoff is a night launch (teal-black, flame, condensed type), Balloonatic is a noon cartoon (sky, thick outlines, comic type), the verdict is plain paper with a red stamp. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15161a);--ink:light-dark(#16171b,#eef0f3);--mute:light-dark(#596069,#a7adb6);--line:light-dark(#e2e4e8,#2b2e35);--soft:light-dark(#f2f3f5,#20232a);--red:light-dark(#d4202a,#ff5a5f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@supports not (color:light-dark(#fff,#000)){:root{--bg:#fff;--ink:#16171b;--mute:#596069;--line:#e2e4e8;--soft:#f2f3f5;--red:#d4202a}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+button:disabled{cursor:not-allowed}
+:focus-visible{outline:3px solid #ff4f9a;outline-offset:2px}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.bar{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--line);padding:8px max(4vw,16px,env(safe-area-inset-left,0px))}
+.bi{display:flex;align-items:center;gap:10px}
+.bar h1{flex:1;margin:0;font:800 22px/1.1 Archivo,system-ui,sans-serif;letter-spacing:-.02em;white-space:nowrap}
+.wal{display:flex;align-items:center;gap:7px;height:40px;padding:0 14px 0 9px;border-radius:999px;background:var(--soft);font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.wal small{font-size:13px;font-weight:600;color:var(--mute)}
+@media(max-width:400px){.wal small{display:none}}
+.ib{flex:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:none;display:grid;place-items:center}
+.ib .x,.ib.off .w{display:none}.ib.off .x{display:inline}
+</style>
+<div class="bar"><div class="wrap bi">
+  <h1>Crash course</h1>
+  <div class="wal"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#ffd23f" stroke="#1b1b1f" stroke-width="2"/><circle cx="12" cy="12" r="5.5" fill="none" stroke="#1b1b1f" stroke-width="1.6"/></svg><span id="bal">1,000.00</span><small>credits</small></div>
+  <button class="ib" id="snd" type="button" aria-pressed="true" aria-label="Sound"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="x" d="M17 9l5 6M22 9l-5 6"/></svg></button>
+</div></div>
+<style>
+.rg{background:var(--soft);border-bottom:1px solid var(--line);padding:10px max(4vw,16px)}
+.rg p{margin:0 auto;font-size:14px;line-height:1.45}
+.rg b{font-weight:800}
+.rg a{color:var(--ink);text-underline-offset:3px}
+.lede{padding-block:18px 22px}
+.lede p{margin:0 auto;max-width:1240px;font-size:17px}
+.lede p+p{margin-top:8px;color:var(--mute);font-size:16px}
+.lede button{border:0;background:none;padding:0;min-height:24px;color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+</style>
+<div class="rg"><p class="wrap"><b>Gambling can cause real harm.</b> For some people, free "play money" games like these are where a gambling problem starts: early research from the <a href="https://aifs.gov.au/research/research-snapshots/it-gambling-or-game">Australian Gambling Research Centre</a> suggests about 1 in 5 adults and teens who play simulated gambling games go on to gamble online for real money. Gambling Helpline 0800 654 655, or free text 8006.</p></div>
+<div class="band lede"><p class="wrap">In a crash game, a multiplier climbs from 1.00× and can crash at any moment. Cash out before it does and you win your stake times the multiplier; hang on too long and you lose it. They're one of online gambling's fastest-growing formats: the market leader, Aviator, says around 77 million people play it each month.</p><p class="wrap">Here are two very different takes, built the way offshore casinos build them. Play credits only, nothing to win. <button id="rst" type="button">Reset credits</button></p></div>
+
+<section id="lift" class="band" aria-labelledby="lift-h">
+<style>
+#lift{background:#071d25;color:#e9f5f7;color-scheme:dark}
+#lift :focus-visible{outline-color:#5ce1c6}
+.lh{display:flex;justify-content:space-between;align-items:flex-end;gap:8px 16px;flex-wrap:wrap;margin-bottom:14px}
+#lift h2{margin:0;font:900 clamp(46px,9vw,76px)/.88 'Big Shoulders Display','Big Shoulders',Impact,sans-serif;color:#fff}
+.lh p{margin:8px 0 0;max-width:48ch;color:#8fb3bb}
+.onl{display:flex;align-items:center;gap:8px;font-weight:600;color:#8fb3bb;font-variant-numeric:tabular-nums}
+.onl i{width:9px;height:9px;border-radius:50%;background:#5ce1c6;box-shadow:0 0 0 4px rgba(92,225,198,.18)}
+.hist{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-bottom:10px}
+.hist::-webkit-scrollbar{display:none}
+.hist span{flex:none;padding:7px 10px;border-radius:999px;background:#0f2f3a;color:#8fb3bb;font-size:13px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.hist .m{background:#0f3a37;color:#5ce1c6}.hist .h{background:#3d2019;color:#ff8a63}
+.lg{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.lg{grid-template-columns:minmax(0,1fr) 300px}}
+.stage{position:relative;aspect-ratio:16/9;max-height:min(540px,62vh);min-height:250px;border-radius:20px;overflow:hidden;background:#04121a;border:1px solid #1c4855}
+@media(max-width:600px){.stage{aspect-ratio:1/.88}}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.mul{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-bottom:8%;pointer-events:none;text-align:center}
+.mul small{min-height:20px;font-size:15px;font-weight:600;color:#9cc3cb}
+.mul b{font:900 clamp(64px,15vw,128px)/.95 'Big Shoulders Display','Big Shoulders',Impact,sans-serif;font-variant-numeric:tabular-nums;color:#fff;text-shadow:0 6px 30px rgba(255,93,58,.45)}
+.mul.hot b{color:#ffd166}
+.mul.wait b{color:#e9f5f7;text-shadow:none}
+.mul.boom b{color:#ff5148;text-shadow:0 6px 30px rgba(255,40,40,.55)}
+.mbar{display:none;width:min(220px,50%);height:6px;margin-top:12px;border-radius:9px;background:#0f2f3a;overflow:hidden}
+.mbar i{display:block;height:100%;background:#ff5d3a;transform-origin:left}
+.mul.wait .mbar{display:block}
+.lt{position:absolute;left:50%;top:14px;max-width:92%;transform:translateX(-50%);padding:8px 16px;border-radius:999px;background:#5ce1c6;color:#04121a;font-size:16px;font-weight:800;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;pointer-events:none}
+.lt.go{opacity:1;animation:ltin 1.6s ease-out forwards}
+.lt.bad{background:#ff5d3a;color:#fff}
+@keyframes ltin{0%{opacity:0;transform:translate(-50%,-12px) scale(.85)}12%{opacity:1;transform:translate(-50%,0) scale(1.06)}80%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,0)}}
+.slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.slot{display:grid;gap:8px;align-content:start;padding:10px;border-radius:16px;background:#0c2a33;border:1px solid #1c4855}
+.amt{display:flex;gap:4px}
+.amt button{flex:none;width:40px;height:44px;border:0;border-radius:10px;background:#14404c;font-size:22px;font-weight:600}
+.amt input{flex:1;width:100%;height:44px;border:0;border-radius:10px;background:#071d25;text-align:center;font-size:16px;font-weight:800;font-variant-numeric:tabular-nums}
+.amt :disabled{opacity:.45}
+.go{height:62px;border:0;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;background:#5ce1c6;color:#04121a;line-height:1.1;transition:background-color .15s,transform .1s}
+.go b{font-size:16px;font-weight:800}
+.go span{font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;opacity:.85}
+.go:active{transform:scale(.97)}
+.go.nx{background:transparent;color:#5ce1c6;box-shadow:inset 0 0 0 2px #5ce1c6}
+.go.cxl{background:#2a1c20;color:#ff8a7a;box-shadow:inset 0 0 0 2px #5a2a2f}
+.go.cash{background:#ff5d3a;color:#fff}
+.go.cash span{font-size:20px;font-weight:800;opacity:1}
+.res{margin:0;min-height:20px;text-align:center;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+.res.w{color:#5ce1c6}.res.l{color:#ff8a7a}
+.sw{position:relative;display:flex;align-items:center;gap:8px;min-height:32px;font-size:13px;font-weight:600;color:#cfe6ea;cursor:pointer}
+.sw input{position:absolute;opacity:0;width:1px;height:1px}
+.sw i{flex:none;position:relative;width:36px;height:22px;border-radius:99px;background:#14404c;transition:background-color .2s}
+.sw i::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#8fb3bb;transition:transform .2s}
+.sw input:checked+i{background:#ff5d3a}
+.sw input:checked+i::after{transform:translateX(14px);background:#fff}
+.sw input:focus-visible+i{outline:3px solid #5ce1c6;outline-offset:2px}
+.at{display:flex;align-items:center;gap:6px;font-size:14px;color:#8fb3bb}
+.at input{width:76px;height:40px;border:0;border-radius:10px;background:#071d25;text-align:center;font-size:16px;font-weight:800}
+.feed{align-self:start;padding:12px;border-radius:16px;background:#0a2730;border:1px solid #1c4855}
+.fh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.fh b{font-size:17px}
+.fh span{font-size:13px;color:#8fb3bb}
+.sim{margin:2px 0 8px;font-size:13px;color:#7fa3ab}
+.fr{display:grid;grid-template-columns:minmax(0,1.2fr) repeat(3,minmax(0,1fr));gap:6px;padding:6px 0;border-top:1px solid #133a45;font-size:13px;color:#cfe6ea;font-variant-numeric:tabular-nums}
+.fr span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fr span+span{text-align:right}
+.fr.hd{border-top:0;color:#7fa3ab;font-weight:600}
+.fr.ok{color:#5ce1c6}
+.fr.ok span:first-child{color:#cfe6ea}
+.fr.bust{opacity:.42}
+.fl{max-height:300px;overflow:hidden}
+@media(min-width:900px){.fl{max-height:none}}
+</style>
+<div class="wrap">
+  <div class="lh">
+    <div><h2 id="lift-h">Liftoff</h2><p>One shared rocket, a new launch every few seconds. Cash out before it blows. 97% RTP.</p></div>
+    <div class="onl"><i></i><span id="onl">1,284 online</span></div>
+  </div>
+  <div class="hist" id="hist" aria-label="Recent crash points"></div>
+  <div class="lg">
+    <div>
+      <div class="stage">
+        <canvas id="lc" role="img" aria-label="Rocket flight chart"></canvas>
+        <div class="mul wait" id="mo"><small id="ms">Next launch in</small><b id="mb">6.0s</b><div class="mbar"><i id="mbar"></i></div></div>
+        <div class="lt" id="lt" aria-live="polite"></div>
+      </div>
+      <div class="slots">
+        <div class="slot">
+          <div class="amt"><button id="dn0" type="button" aria-label="Lower bet 1">−</button><input id="amt0" inputmode="decimal" value="10.00" aria-label="Bet 1 amount"><button id="up0" type="button" aria-label="Raise bet 1">+</button></div>
+          <button class="go" id="go0" type="button"><b>Bet</b><span>10.00</span></button>
+          <p class="res" id="res0" aria-live="polite"></p>
+          <label class="sw"><input type="checkbox" id="ab0"><i></i>Auto-bet</label>
+          <label class="sw"><input type="checkbox" id="ac0"><i></i>Auto cash-out</label>
+          <div class="at"><span>at</span><input id="at0" inputmode="decimal" value="2.00" aria-label="Bet 1 auto cash-out multiplier"><span>×</span></div>
+        </div>
+        <div class="slot">
+          <div class="amt"><button id="dn1" type="button" aria-label="Lower bet 2">−</button><input id="amt1" inputmode="decimal" value="10.00" aria-label="Bet 2 amount"><button id="up1" type="button" aria-label="Raise bet 2">+</button></div>
+          <button class="go" id="go1" type="button"><b>Bet</b><span>10.00</span></button>
+          <p class="res" id="res1" aria-live="polite"></p>
+          <label class="sw"><input type="checkbox" id="ab1"><i></i>Auto-bet</label>
+          <label class="sw"><input type="checkbox" id="ac1" checked><i></i>Auto cash-out</label>
+          <div class="at"><span>at</span><input id="at1" inputmode="decimal" value="1.50" aria-label="Bet 2 auto cash-out multiplier"><span>×</span></div>
+        </div>
+      </div>
+    </div>
+    <aside class="feed" aria-label="Live bets">
+      <div class="fh"><b>Live bets</b><span id="tb"></span></div>
+      <p class="sim">Simulated players, for the demo</p>
+      <div class="fr hd"><span>Player</span><span>Bet</span><span>Out</span><span>Win</span></div>
+      <div class="fl" id="fl"></div>
+    </aside>
+  </div>
+</div>
+</section>
+
+<section id="pop" class="band" aria-labelledby="pop-h">
+<style>
+#pop{background:#3fb6ff;color:#1b1b1f;color-scheme:light;font-family:Nunito,system-ui,sans-serif}
+#pop :focus-visible{outline-color:#1b1b1f}
+.ph{margin-bottom:18px}
+#pop h2{margin:0;font:400 clamp(44px,9vw,74px)/.95 'Luckiest Guy',Impact,sans-serif;color:#ffd23f;-webkit-text-stroke:3px #1b1b1f;paint-order:stroke fill;text-shadow:5px 5px 0 #1b1b1f}
+.ph p{margin:8px 0 0;max-width:46ch;font-size:17px;font-weight:800}
+.pg{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.pg{grid-template-columns:minmax(0,1.25fr) minmax(300px,1fr);align-items:start}}
+.ps{position:relative;aspect-ratio:400/320;border:4px solid #1b1b1f;border-radius:26px;overflow:hidden;background:linear-gradient(#3fb6ff,#bfeaff 80%);box-shadow:6px 6px 0 #1b1b1f}
+.ps svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ps.shake{animation:shk .35s}
+@keyframes shk{20%{transform:translate(-7px,3px)}40%{transform:translate(6px,-4px)}60%{transform:translate(-4px,2px)}80%{transform:translate(3px,-1px)}}
+.bdg{position:absolute;left:12px;padding:4px 11px;border:3px solid #1b1b1f;border-radius:999px;background:#fff;font-size:14px;font-weight:900;line-height:1.3;font-variant-numeric:tabular-nums;box-shadow:3px 3px 0 #1b1b1f}
+#bpc{top:12px}#bnx{top:48px;background:#ffd23f}
+#hdl.push{animation:push .22s ease-out}
+@keyframes push{45%{transform:translateY(26px)}}
+.fxl{position:absolute;inset:0;pointer-events:none}
+.sh{position:absolute;width:16px;height:9px;margin:-4px 0 0 -8px;border:2.5px solid #1b1b1f;border-radius:8px 8px 3px 3px;animation:sh .85s cubic-bezier(.15,.7,.3,1) forwards}
+@keyframes sh{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
+.boom{position:absolute;width:160px;height:160px;margin:-80px 0 0 -80px;display:grid;place-items:center;animation:bm .8s ease-out forwards}
+.boom svg{position:absolute;inset:0;width:100%;height:100%}
+.boom polygon{fill:#ffd23f;stroke:#1b1b1f;stroke-width:5;stroke-linejoin:round}
+.boom b{position:relative;font:400 44px/1 'Luckiest Guy',Impact,sans-serif;color:#ff2e4c;text-shadow:3px 3px 0 #1b1b1f;transform:rotate(-8deg)}
+@keyframes bm{0%{transform:scale(.2)}30%{transform:scale(1.12)}65%{transform:scale(1);opacity:1}100%{transform:scale(1);opacity:0}}
+.bt{position:absolute;left:0;right:0;top:36%;padding:0 8px;text-align:center;font:400 clamp(34px,8vw,54px)/1 'Luckiest Guy',Impact,sans-serif;color:#fff;text-shadow:3px 3px 0 #1b1b1f,-2px -2px 0 #1b1b1f,2px -2px 0 #1b1b1f,-2px 2px 0 #1b1b1f;opacity:0;pointer-events:none}
+.bt.sm{font-size:clamp(24px,6vw,36px)}
+.bt.go{opacity:1;animation:bup 1.2s ease-out forwards}
+.bt.bad{color:#ff2e4c}
+@keyframes bup{0%{opacity:0;transform:translateY(24px) scale(.7)}15%{opacity:1;transform:translateY(0) scale(1.08)}75%{opacity:1}100%{opacity:0;transform:translateY(-50px)}}
+.pc{display:grid;gap:16px}
+.card{display:grid;gap:10px;padding:14px;border:3px solid #1b1b1f;border-radius:20px;background:#fff;box-shadow:5px 5px 0 #1b1b1f}
+.pl{margin:0;font-size:15px;font-weight:900}
+.pa{display:flex;align-items:center;gap:6px}
+.pamt{flex:1;display:flex;border:3px solid #1b1b1f;border-radius:14px;overflow:hidden}
+.pamt button{flex:none;width:44px;height:44px;border:0;background:#ffd23f;font-size:22px;font-weight:900}
+.pamt input{flex:1;width:100%;border:0;border-inline:3px solid #1b1b1f;background:#fff;text-align:center;font-size:17px;font-weight:900;font-variant-numeric:tabular-nums}
+.q{flex:none;width:50px;height:50px;border:3px solid #1b1b1f;border-radius:14px;background:#fff;font-size:17px;font-weight:900}
+.pa :disabled{opacity:.5}
+.rk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.rk button{height:58px;border:3px solid #1b1b1f;border-radius:14px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:15px;font-weight:900;line-height:1.15}
+.rk small{font-size:13px;font-weight:700;opacity:.75}
+.rk [aria-pressed=true]{background:#1b1b1f;color:#fff}
+.rk button:disabled:not([aria-pressed=true]){opacity:.5}
+.acts{display:flex;gap:10px}
+.big{flex:1;height:70px;padding:0 10px;border:3px solid #1b1b1f;border-radius:18px;display:flex;align-items:center;justify-content:center;gap:10px;font:400 27px/1 'Luckiest Guy',Impact,sans-serif;color:#1b1b1f;box-shadow:5px 5px 0 #1b1b1f;transition:transform .08s,box-shadow .08s}
+.big span{font:900 18px/1 Nunito,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.big:active:not(:disabled){transform:translate(4px,4px);box-shadow:1px 1px 0 #1b1b1f}
+.big:disabled{opacity:.55}
+.big[hidden]{display:none}
+.pk{background:#ff4f9a}.yl{background:#ffd23f}
+#bpump{flex:1.4}
+.bhw{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.bh{display:flex;gap:6px;flex-wrap:wrap}
+.bh span{padding:3px 10px;border:2px solid #1b1b1f;border-radius:999px;background:#fff;font-size:13px;font-weight:900;font-variant-numeric:tabular-nums}
+.bh .p{background:#ff2e4c;color:#fff}
+.bh:empty::after{content:"None yet";font-size:13px;font-weight:700;opacity:.7}
+</style>
+<div class="wrap">
+  <div class="ph"><h2 id="pop-h">Balloonatic</h2><p>Every pump makes the balloon, and your multiplier, bigger. Bank it before it bursts. Solo play, 97% RTP.</p></div>
+  <div class="pg">
+    <div class="ps" id="ps">
+      <svg viewBox="0 0 400 320" aria-hidden="true">
+        <g id="rays"><path d="M352 20V12M352 80V88M322 50H314M382 50H390M373.2 28.8L378.9 23.1M330.8 28.8L325.1 23.1M373.2 71.2L378.9 76.9M330.8 71.2L325.1 76.9" stroke="#1b1b1f" stroke-width="3.5" stroke-linecap="round"/></g>
+        <circle cx="352" cy="50" r="24" fill="#ffd23f" stroke="#1b1b1f" stroke-width="4"/>
+        <path d="M340 46a4.5 4.5 0 0 1 7 0M357 46a4.5 4.5 0 0 1 7 0M344 56q8 7 16 0" fill="none" stroke="#1b1b1f" stroke-width="3" stroke-linecap="round"/>
+        <g class="cld" data-y="40" data-s="5" data-o="420"><g transform="scale(.7)"><path d="M12 36C2 36 0 24 10 21C8 10 22 6 30 12C34 2 52 0 58 12C68 8 80 16 76 26C82 30 78 36 70 36Z" fill="#e8f7ff" stroke="#1b1b1f" stroke-width="3" stroke-linejoin="round"/></g></g>
+        <g class="cld" data-y="74" data-s="8" data-o="40"><path d="M12 36C2 36 0 24 10 21C8 10 22 6 30 12C34 2 52 0 58 12C68 8 80 16 76 26C82 30 78 36 70 36Z" fill="#fff" stroke="#1b1b1f" stroke-width="3" stroke-linejoin="round"/></g>
+        <g class="cld" data-y="132" data-s="12" data-o="250"><g transform="scale(1.15)"><path d="M12 36C2 36 0 24 10 21C8 10 22 6 30 12C34 2 52 0 58 12C68 8 80 16 76 26C82 30 78 36 70 36Z" fill="#fff" stroke="#1b1b1f" stroke-width="3" stroke-linejoin="round"/></g></g>
+        <path d="M-10 262C60 236 150 246 210 258S330 238 410 252V330H-10Z" fill="#a9e6a0" stroke="#1b1b1f" stroke-width="3"/>
+        <path d="M-10 292C70 276 170 282 240 290S360 280 410 286V330H-10Z" fill="#76d36a" stroke="#1b1b1f" stroke-width="4"/>
+        <path d="M40 306l4-8 4 8M112 310l4-8 4 8M250 312l4-8 4 8" fill="none" stroke="#1b1b1f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M320 294C298 310 244 310 197 298" fill="none" stroke="#1b1b1f" stroke-width="11" stroke-linecap="round"/>
+        <path d="M320 294C298 310 244 310 197 298" fill="none" stroke="#596070" stroke-width="5" stroke-linecap="round"/>
+        <rect x="182" y="284" width="16" height="16" rx="4" fill="#1b1b1f"/>
+        <g id="hdl"><rect x="331" y="150" width="8" height="58" fill="#d5d9df" stroke="#1b1b1f" stroke-width="3"/><rect x="303" y="137" width="64" height="16" rx="8" fill="#ffd23f" stroke="#1b1b1f" stroke-width="4"/></g>
+        <rect x="300" y="296" width="72" height="12" rx="5" fill="#1b1b1f"/>
+        <rect x="317" y="198" width="36" height="100" rx="9" fill="#ff4f9a" stroke="#1b1b1f" stroke-width="4"/>
+        <rect x="338" y="204" width="10" height="88" rx="5" fill="#1b1b1f" opacity=".14"/>
+        <rect x="322" y="206" width="5" height="84" rx="2.5" fill="#fff" opacity=".55"/>
+        <circle cx="335" cy="236" r="14" fill="#fff" stroke="#1b1b1f" stroke-width="3"/>
+        <path d="M343.7 231A10 10 0 0 1 343.7 241" fill="none" stroke="#ff2e4c" stroke-width="3.5"/>
+        <line id="ndl" x1="335" y1="236" x2="335" y2="226" stroke="#1b1b1f" stroke-width="3" stroke-linecap="round" transform="rotate(-120 335 236)"/>
+        <circle cx="335" cy="236" r="2.5" fill="#1b1b1f"/>
+        <g id="bln" transform="translate(190 288)">
+          <path id="bknot" d="M-7 1L0-12L7 1Z" fill="#ffd23f" stroke="#1b1b1f" stroke-width="3" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+          <path id="bbody" d="M0-10C-26-14-46-40-46-70C-46-102-25-122 0-122C25-122 46-102 46-70C46-40 26-14 0-10Z" fill="#ffd23f" stroke="#1b1b1f" stroke-width="4" vector-effect="non-scaling-stroke"/>
+          <path d="M46-70C46-40 26-14 0-10C20-22 32-44 30-74C29-94 22-108 12-117C32-110 46-94 46-70Z" fill="#1b1b1f" opacity=".13"/>
+          <path d="M-30-86C-28-101-17-111-4-114" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".8"/>
+          <circle cx="-34" cy="-73" r="3.3" fill="#fff" opacity=".8"/>
+          <text id="btxt" x="0" y="-58" text-anchor="middle" font-family="'Luckiest Guy',Impact,sans-serif" font-size="21" fill="#fff" stroke="#1b1b1f" stroke-width="4" stroke-linejoin="round" paint-order="stroke">1.00×</text>
+        </g>
+      </svg>
+      <div class="bdg" id="bpc">10% pop</div>
+      <div class="bdg" id="bnx">Next 1.07×</div>
+      <div class="fxl" id="fxl"></div>
+      <div class="bt" id="bt" aria-live="polite"></div>
+    </div>
+    <div class="pc">
+      <div class="card">
+        <p class="pl">Bet amount</p>
+        <div class="pa"><div class="pamt"><button id="bdn" type="button" aria-label="Lower bet">−</button><input id="bamt" inputmode="decimal" value="10.00" aria-label="Balloonatic bet amount"><button id="bup" type="button" aria-label="Raise bet">+</button></div><button class="q" id="bhalf" type="button" aria-label="Halve bet">½</button><button class="q" id="bdbl" type="button" aria-label="Double bet">2×</button></div>
+        <p class="pl">Risk per pump</p>
+        <div class="rk" role="group" aria-label="Risk per pump">
+          <button type="button" data-r="easy" aria-pressed="false">Easy<small>4% pop</small></button>
+          <button type="button" data-r="med" aria-pressed="true">Medium<small>10% pop</small></button>
+          <button type="button" data-r="hard" aria-pressed="false">Hard<small>20% pop</small></button>
+          <button type="button" data-r="insane" aria-pressed="false">Insane<small>33% pop</small></button>
+        </div>
+      </div>
+      <div class="acts">
+        <button class="big pk" id="bgo" type="button">Bet <span>10.00</span></button>
+        <button class="big yl" id="bpump" type="button" hidden>Pump</button>
+        <button class="big pk" id="bbank" type="button" hidden>Bank <span></span></button>
+      </div>
+      <div class="bhw"><span class="pl">Last rounds</span><div class="bh" id="bh"></div></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="rule" class="band" aria-labelledby="rule-h">
+<style>
+#rule .wrap{max-width:860px}
+.rh{display:flex;align-items:center;justify-content:space-between;gap:18px 28px;flex-wrap:wrap}
+#rule h2{margin:0;max-width:20ch;font:800 clamp(30px,4.6vw,42px)/1.05 Archivo,system-ui,sans-serif;letter-spacing:-.025em}
+.stamp{flex:none;margin-right:6px;padding:10px 14px 8px;border:4px solid var(--red);border-radius:10px;box-shadow:inset 0 0 0 3px var(--bg),inset 0 0 0 5px var(--red);color:var(--red);font:900 24px/.95 'Big Shoulders Display','Big Shoulders',Impact,sans-serif;text-align:center;text-transform:uppercase;transform:rotate(-8deg)}
+.ri{margin:16px 0 14px;font-size:17px}
+.iss{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.iss li{position:relative;padding-left:26px}
+.iss li::before{content:"";position:absolute;left:2px;top:.5em;width:12px;height:12px;border-radius:3px;background:var(--red);transform:rotate(45deg)}
+.ft{display:grid;gap:6px;margin-top:24px;padding-top:14px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+.ft p{margin:0}
+.ft a{color:var(--ink);text-underline-offset:3px}
+</style>
+<div class="wrap">
+  <div class="rh">
+    <h2 id="rule-h">Highly likely to be non-compliant in NZ</h2>
+    <div class="stamp" aria-hidden="true">Highly likely<br>non-compliant</div>
+  </div>
+  <p class="ri">Under the Online Casino Gambling Act 2026 and the rules made under it, both games as built here would very probably fail. Possible issues:</p>
+  <ul class="iss">
+    <li>Auto-bet, which works as autoplay, and rounds that start on the house's timer rather than by the player's own action.</li>
+    <li>Rounds that can end and restart in under 2.5 seconds.</li>
+    <li>Win celebrations when you're actually down on the round.</li>
+    <li>Live-wins feeds, nonstop countdowns and rising tension that push continuous, impulsive play.</li>
+    <li>No display of your net position, meaning winnings minus losses since you started.</li>
+    <li>Being offered by a site without a New Zealand licence.</li>
+  </ul>
+  <div class="ft">
+    <p>Play credits only, nothing to win. A plain-English reading as of December 2026, not legal advice.</p>
+    <p>Sources: <a href="https://www.legislation.govt.nz/act/public/2026/14/en/latest/">Online Casino Gambling Act 2026</a>, <a href="https://www.legislation.govt.nz/secondary-legislation/pco-drafted/2026/169/en/latest/">Regulations 2026</a>, <a href="https://www.dia.govt.nz/Online-Casino-Gambling-Minimum-Standards">Minimum Standards 2026</a>, <a href="https://www.dia.govt.nz/Online-Gambling-for-Providers">DIA guidance for providers</a>.</p>
+  </div>
+</div>
+</section>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const rng=()=>{try{return crypto.getRandomValues(new Uint32Array(1))[0]/4294967296}catch(e){return Math.random()}};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const r2=v=>Math.round(v*100)/100;
+const fl2=m=>Math.floor(m*100+1e-9)/100;
+const fmt=v=>r2(v).toLocaleString('en-NZ',{minimumFractionDigits:2,maximumFractionDigits:2});
+const fx=m=>m.toFixed(2)+'×';
+const pay=(b,m)=>Math.floor(b*m*100+1e-6)/100;
+const LADDER=[1,2,5,10,20,50,100,200,500,1000];
+const clampAmt=v=>Math.min(1000,Math.max(1,r2(v)));
+const num=s=>parseFloat(String(s).replace(/[^0-9.]/g,''));
+function stepVal(v,d){if(d>0){const n=LADDER.find(x=>x>v+1e-9);return n===undefined?1000:n}const lo=LADDER.filter(x=>x<v-1e-9);return lo.length?lo[lo.length-1]:1}
+
+/* wallet and sound */
+const S={bal:1000,snd:true};
+const balEl=$('#bal'),sndB=$('#snd');
+function setBal(v){S.bal=Math.max(0,r2(v));balEl.textContent=fmt(S.bal)}
+let AC=null,NB=null;
+function initAudio(){if(!S.snd)return;try{if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return;AC=new C()}if(AC.state==='suspended')AC.resume()}catch(e){}}
+function au(){return S.snd&&AC&&AC.state==='running'?AC:null}
+function tone(f,d,type,v,w,to){const a=au();if(!a)return;const t=a.currentTime+(w||0),o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+d);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d+.05)}
+function noise(d,v,ft,f0,f1){const a=au();if(!a)return;if(!NB){NB=a.createBuffer(1,Math.floor(a.sampleRate*1.5),a.sampleRate);const ch=NB.getChannelData(0);for(let i=0;i<ch.length;i++)ch[i]=Math.random()*2-1}const t=a.currentTime,s=a.createBufferSource(),fl=a.createBiquadFilter(),g=a.createGain();s.buffer=NB;fl.type=ft;fl.frequency.setValueAtTime(f0,t);if(f1)fl.frequency.exponentialRampToValueAtTime(f1,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(fl);fl.connect(g);g.connect(a.destination);s.start(t);s.stop(t+d+.05)}
+const SFX={
+  bet(){tone(520,.07,'square',.04);tone(780,.09,'square',.035,.06)},
+  launch(){noise(1.2,.1,'lowpass',250,1500)},
+  tick(i){tone(300+Math.min(i,20)*45,.07,'triangle',.05)},
+  cash(){[523,659,784,1047].forEach((f,i)=>tone(f,.22,'triangle',.08,i*.06))},
+  boom(){noise(1,.45,'lowpass',1800,60);tone(110,.7,'sawtooth',.07,0,35)},
+  pump(n){noise(.16,.14,'bandpass',500+n*90,1500+n*150)},
+  pop(){noise(.22,.5,'highpass',2600,500);tone(150,.12,'square',.07,0,60)},
+  bank(){[659,880,1047,1319].forEach((f,i)=>tone(f,.18,'sine',.09,i*.055))},
+  no(){tone(220,.18,'sawtooth',.04,0,140)}
+};
+function buzz(ms){try{if(navigator.vibrate)navigator.vibrate(ms)}catch(e){}}
+function setSnd(on){S.snd=on;sndB.classList.toggle('off',!on);sndB.setAttribute('aria-pressed',String(on));if(on)initAudio()}
+sndB.addEventListener('click',()=>setSnd(!S.snd));
+document.addEventListener('click',initAudio,true);
+document.addEventListener('touchend',initAudio,{capture:true,passive:true});
+$('#rst').addEventListener('click',()=>setBal(1000));
+
+/* Liftoff */
+const K=.13,WAIT=6000,POST=3200;
+const L={ph:'wait',t0:0,end:0,cp:1,m:1,tc:0,tick:1,shake:0,hx:0,hy:0,online:1284,pl:[],hist:[],parts:[],ring:null};
+const lc=$('#lc'),lx=lc.getContext('2d');
+let LW=0,LH=0,DPR=1;
+function lsize(){const r=lc.getBoundingClientRect();if(!r.width)return;DPR=Math.min(2,window.devicePixelRatio||1);LW=r.width;LH=r.height;lc.width=Math.round(LW*DPR);lc.height=Math.round(LH*DPR)}
+const roLift=new ResizeObserver(lsize);roLift.observe(lc);
+const stars=Array.from({length:90},()=>({x:Math.random(),y:Math.random(),z:.25+Math.random()*.75,p:Math.random()*6.3}));
+const crashPt=()=>Math.min(1000,Math.max(1,Math.floor(97/(1-rng()))/100));
+const AZ='abcdefghijklmnopqrstuvwxyz',AN=AZ+'0123456789';
+const BETS=[1,2,5,5,10,10,10,20,20,25,50,50,100,100,200,500];
+function genPlayers(){
+  const n=14+Math.floor(Math.random()*5);
+  L.pl=Array.from({length:n},()=>({n:pick(AZ)+(Math.random()<.5?pick(AN):'')+'***'+pick(AN),b:pick(BETS),t:Math.min(40,r2(1.05-Math.log(1-Math.random())*1.25)),c:false})).sort((a,b)=>b.b-a.b);
+  L.online=Math.max(900,Math.min(1900,L.online+Math.round((Math.random()-.5)*140)));
+  $('#onl').textContent=L.online.toLocaleString('en-NZ')+' online';
+  $('#tb').textContent=n+' bets this round';
+  $('#fl').innerHTML=L.pl.map((p,i)=>'<div class="fr" id="fr'+i+'"><span>'+p.n+'</span><span>'+fmt(p.b)+'</span><span></span><span></span></div>').join('');
+}
+function markCash(i){const p=L.pl[i],r=document.getElementById('fr'+i);if(!r)return;r.classList.add('ok');r.children[2].textContent=fx(p.t);r.children[3].textContent=fmt(pay(p.b,p.t))}
+function renderHist(){$('#hist').innerHTML=L.hist.map(v=>'<span class="'+(v>=10?'h':v>=2?'m':'')+'">'+fx(v)+'</span>').join('')}
+
+const slots=[0,1].map(i=>{
+  const s={i,st:'idle',bet:0,amt:10,ab:false,ac:i===1,at:i?1.5:2,res:null,e:{}},e=s.e;
+  ['go','amt','dn','up','res','ab','ac','at'].forEach(k=>{e[k]=document.getElementById(k+i)});
+  e.lab=e.go.querySelector('b');e.val=e.go.querySelector('span');
+  e.go.addEventListener('click',()=>onGo(s));
+  e.dn.addEventListener('click',()=>{s.amt=stepVal(s.amt,-1);e.amt.value=fmt(s.amt);renderSlot(s)});
+  e.up.addEventListener('click',()=>{s.amt=stepVal(s.amt,1);e.amt.value=fmt(s.amt);renderSlot(s)});
+  e.amt.addEventListener('change',()=>{const v=num(e.amt.value);if(isFinite(v))s.amt=clampAmt(v);e.amt.value=fmt(s.amt);renderSlot(s)});
+  e.at.addEventListener('change',()=>{const v=num(e.at.value);if(isFinite(v))s.at=Math.min(1000,Math.max(1.01,r2(v)));e.at.value=s.at.toFixed(2)});
+  e.ab.addEventListener('change',()=>{s.ab=e.ab.checked;if(s.ab&&L.ph==='wait'&&s.st==='idle')placeBet(s,true)});
+  e.ac.addEventListener('change',()=>{s.ac=e.ac.checked});
+  return s;
+});
+function renderSlot(s){
+  const e=s.e;let c='bet',lab='Bet',val=fmt(s.amt);
+  if(s.st==='queued'){c='cxl';lab='Cancel';val='In next launch'}
+  else if(s.st==='in'){if(L.ph==='fly'){c='cash';lab='Cash out';val=fmt(pay(s.bet,fl2(L.m)))}else{c='cxl';lab='Cancel';val=fmt(s.bet)}}
+  else if(L.ph!=='wait'){c='bet nx';lab='Bet next launch'}
+  e.go.className='go '+c;e.lab.textContent=lab;e.val.textContent=val;
+  e.amt.disabled=e.dn.disabled=e.up.disabled=s.st!=='idle';
+  if(s.res){e.res.textContent=s.res.k==='w'?'Won '+fmt(s.res.v)+' at '+fx(s.res.m):'Lost '+fmt(s.res.v);e.res.className='res '+s.res.k}
+  else{e.res.textContent='';e.res.className='res'}
+}
+function renderSlots(){slots.forEach(renderSlot)}
+const lt=$('#lt');
+function liftToast(t,k){lt.textContent=t;lt.className='lt';void lt.offsetWidth;lt.className='lt go '+(k||'');clearTimeout(liftToast.h);liftToast.h=setTimeout(()=>{lt.className='lt'},1700)}
+function burst(x,y,n,cols,sp,life,grav){for(let i=0;i<n;i++){const a=Math.random()*6.283,v=sp*(.25+Math.random()*.75),l=life*(.5+Math.random()*.5);L.parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l,ml:l,r:1.5+Math.random()*2.5,c:pick(cols),g:grav||0,k:0})}if(L.parts.length>400)L.parts.splice(0,L.parts.length-400)}
+function onGo(s){
+  if(s.st==='in'){if(L.ph==='fly')cashOut(s,fl2(L.m));else refund(s);return}
+  if(s.st==='queued'){refund(s);return}
+  placeBet(s,false);
+}
+function placeBet(s,auto){
+  if(s.amt>S.bal+1e-9){if(auto){s.ab=false;s.e.ab.checked=false}liftToast(auto?'Auto-bet stopped: out of credits':'Out of credits: reset at the top','bad');SFX.no();return}
+  setBal(S.bal-s.amt);s.bet=s.amt;s.res=null;s.st=L.ph==='wait'?'in':'queued';if(!auto)SFX.bet();renderSlot(s);
+}
+function refund(s){setBal(S.bal+s.bet);s.bet=0;s.st='idle';renderSlot(s)}
+function cashOut(s,m){const w=pay(s.bet,m);setBal(S.bal+w);s.res={k:'w',v:w,m};s.bet=0;s.st='idle';SFX.cash();burst(L.hx,L.hy,28,['#5ce1c6','#ffffff','#ffd166'],220,.7);liftToast('+'+fmt(w)+' cashed out at '+fx(m),'win');renderSlot(s)}
+function startWait(now){
+  L.ph='wait';L.t0=now;L.end=now+WAIT;L.cp=crashPt();L.m=1;L.tick=1;genPlayers();
+  slots.forEach(s=>{if(s.st==='queued')s.st='in';else if(s.st==='idle'&&s.ab)placeBet(s,true)});
+  renderSlots();
+}
+function startFly(t0){L.ph='fly';L.t0=t0;L.tick=1;if(slots.some(s=>s.st==='in'))SFX.launch();renderSlots()}
+function crash(now){
+  L.ph='crash';L.end=now+POST;L.m=L.cp;L.tc=Math.log(L.cp)/K;
+  L.hist.unshift(L.cp);if(L.hist.length>24)L.hist.length=24;renderHist();
+  burst(L.hx,L.hy,70,['#ffd166','#ff5d3a','#ff8a63','#ffffff'],320,1.2,140);L.ring={x:L.hx,y:L.hy,r:4,a:1};L.shake=14;
+  let lost=false;
+  slots.forEach(s=>{if(s.st==='in'){s.res={k:'l',v:s.bet};s.bet=0;s.st='idle';lost=true}});
+  L.pl.forEach((p,i)=>{if(!p.c){const r=document.getElementById('fr'+i);if(r)r.classList.add('bust')}});
+  if(lost){SFX.boom();buzz(180)}
+  renderSlots();
+}
+function stepLift(now){
+  if(L.ph==='wait'&&now>=L.end)startFly(L.end);
+  if(L.ph==='fly'){
+    const m=Math.exp(K*(now-L.t0)/1000),cm=Math.min(m,L.cp);
+    slots.forEach(s=>{if(s.st==='in'&&s.ac&&s.at<=L.cp&&cm>=s.at)cashOut(s,s.at)});
+    L.pl.forEach((p,i)=>{if(!p.c&&p.t<=L.cp&&cm>=p.t){p.c=true;markCash(i)}});
+    if(m>=L.cp)crash(now);
+    else{L.m=m;const f=Math.floor(m);if(f>L.tick){L.tick=f;if(slots.some(s=>s.st==='in'))SFX.tick(f)}slots.forEach(s=>{if(s.st==='in')s.e.val.textContent=fmt(pay(s.bet,fl2(m)))})}
+  }
+  if(L.ph==='crash'&&now>=L.end)startWait(now);
+}
+function rocket(c,x,y,a,s,now,thr){
+  c.save();c.translate(x,y);c.rotate(a);c.scale(s,s);
+  const f=thr*(9+Math.sin(now/45)*2.5+Math.random()*2.5);
+  c.fillStyle='#ffb347';c.beginPath();c.moveTo(-15,-5);c.quadraticCurveTo(-15-f*1.8,0,-15,5);c.fill();
+  c.fillStyle='#fff3c4';c.beginPath();c.moveTo(-15,-2.8);c.quadraticCurveTo(-15-f,0,-15,2.8);c.fill();
+  c.fillStyle='#ff5d3a';
+  c.beginPath();c.moveTo(-3,-6.5);c.lineTo(-18,-15);c.lineTo(-14,-6.5);c.fill();
+  c.beginPath();c.moveTo(-3,6.5);c.lineTo(-18,15);c.lineTo(-14,6.5);c.fill();
+  c.beginPath();c.moveTo(-16,-7);c.lineTo(10,-7);c.quadraticCurveTo(24,-6,28,0);c.quadraticCurveTo(24,6,10,7);c.lineTo(-16,7);c.closePath();
+  c.fillStyle='#eef6f7';c.fill();
+  c.save();c.clip();c.fillStyle='#b5cdd3';c.fillRect(-17,1.8,46,7);c.fillStyle='#ff5d3a';c.fillRect(16,-8,13,16);c.fillStyle='rgba(0,0,0,.2)';c.fillRect(16,1.8,13,7);c.restore();
+  c.lineWidth=1.2;c.strokeStyle='#04121a';c.stroke();
+  c.fillStyle='#0b2b36';c.beginPath();c.arc(3,0,3.9,0,6.283);c.fill();
+  c.fillStyle='#5ce1c6';c.beginPath();c.arc(3,0,2.5,0,6.283);c.fill();
+  c.fillStyle='#fff';c.beginPath();c.arc(2,-1,.9,0,6.283);c.fill();
+  c.restore();
+}
+function drawLift(dt,now){
+  if(!LW)lsize();if(!LW)return;
+  const c=lx,w=LW,h=LH,fly=L.ph==='fly',lm=Math.log(L.m);
+  c.setTransform(DPR,0,0,DPR,0,0);
+  const sky=c.createLinearGradient(0,0,0,h);sky.addColorStop(0,'#030f16');sky.addColorStop(1,'#0c3340');c.fillStyle=sky;c.fillRect(0,0,w,h);
+  let sx=0,sy=0;if(L.shake>0){if(!RM){sx=(Math.random()-.5)*L.shake;sy=(Math.random()-.5)*L.shake}L.shake=Math.max(0,L.shake-dt*40)}
+  c.save();c.translate(sx,sy);
+  const sp=fly?Math.min(.6,.06+lm*.16):.006;
+  c.fillStyle='#dff4f6';
+  for(const s of stars){if(!RM){s.x-=sp*s.z*dt;s.y+=sp*s.z*dt*.5;if(s.x<0)s.x+=1;if(s.y>1)s.y-=1}c.globalAlpha=.2+.6*s.z*(.75+.25*Math.sin(now/700+s.p));const r=.6+s.z*1.4;c.fillRect(s.x*w,s.y*h,r,r)}
+  c.globalAlpha=1;
+  const mx=w*.85,my=h*.2,mr=Math.max(13,Math.min(w,h)*.06);
+  c.save();c.beginPath();c.arc(mx,my,mr,0,6.283);c.fillStyle='#2a6874';c.fill();c.clip();
+  c.fillStyle='#1a4c57';c.beginPath();c.arc(mx+mr*.45,my+mr*.35,mr,0,6.283);c.fill();
+  c.fillStyle='rgba(4,18,26,.35)';c.beginPath();c.arc(mx-mr*.3,my-mr*.2,mr*.22,0,6.283);c.fill();c.restore();
+  const sink=L.ph==='wait'?0:Math.min(1,lm/Math.log(25)),R=w*1.1,pcx=w*.14,ptop=h*.8,pcy=ptop+R+sink*h*.5;
+  const pg=c.createLinearGradient(0,pcy-R,0,pcy-R+h*.3);pg.addColorStop(0,'#16656f');pg.addColorStop(1,'#072a31');
+  c.fillStyle=pg;c.beginPath();c.arc(pcx,pcy,R,0,6.283);c.fill();c.strokeStyle='rgba(92,225,198,.55)';c.lineWidth=2;c.stroke();
+  const x0=Math.max(22,w*.07),x1=w-16,yb=ptop-14,yt=Math.max(30,h*.12);
+  const t=fly?(now-L.t0)/1000:L.ph==='crash'?L.tc:0;
+  const xM=Math.max(8,t/.8),yM=Math.max(2.2,1+(L.m-1)/.74);
+  const X=v=>x0+v/xM*(x1-x0),Y=v=>yb-(v-1)/(yM-1)*(yb-yt);
+  const st=[.2,.5,1,2,5,10,20,50,100,200,500].find(v=>(yM-1)/v<=4)||1000;
+  c.font='600 13px Archivo,system-ui,sans-serif';c.textAlign='right';c.textBaseline='bottom';c.lineWidth=1;
+  for(let k=1;k<10;k++){const v=1+k*st;if(v>=yM)break;const y=Y(v);c.strokeStyle='rgba(156,195,203,.13)';c.beginPath();c.moveTo(x0,y);c.lineTo(x1,y);c.stroke();c.fillStyle='rgba(156,195,203,.7)';c.fillText(r2(v)+'×',x1,y-4)}
+  const ang=Math.max(-1.3,Math.min(-.22,Math.atan2(-(K*L.m)*(yb-yt)/(yM-1),(x1-x0)/xM)));
+  if(t>0){
+    const pts=[];for(let i=0;i<=56;i++){const ti=t*i/56;pts.push(X(ti),Y(Math.min(L.m,Math.exp(K*ti))))}
+    const hx=pts[pts.length-2],hy=pts[pts.length-1];
+    const trace=()=>{c.beginPath();c.moveTo(pts[0],pts[1]);for(let i=2;i<pts.length;i+=2)c.lineTo(pts[i],pts[i+1])};
+    trace();c.lineTo(hx,yb);c.lineTo(pts[0],yb);c.closePath();
+    const fg=c.createLinearGradient(0,hy,0,yb);fg.addColorStop(0,'rgba(255,93,58,.42)');fg.addColorStop(1,'rgba(255,93,58,0)');c.fillStyle=fg;c.fill();
+    trace();const sg=c.createLinearGradient(pts[0],0,Math.max(hx,pts[0]+1),0);sg.addColorStop(0,'#ffd166');sg.addColorStop(1,'#ff5d3a');
+    c.strokeStyle=sg;c.lineWidth=4;c.lineCap='round';c.lineJoin='round';c.stroke();
+    L.hx=hx;L.hy=hy;
+  }else{L.hx=X(0);L.hy=Y(1);c.fillStyle='#0f3f49';c.fillRect(L.hx-18,ptop-2,36,5)}
+  const s=Math.max(1.05,Math.min(1.7,w/320));
+  if(fly&&!RM){const tx=L.hx-Math.cos(ang)*16*s,ty=L.hy-Math.sin(ang)*16*s;for(let i=0;i<2;i++){const a=ang+Math.PI+(Math.random()-.5)*.6,v=50+Math.random()*70,l=.45+Math.random()*.4;L.parts.push({x:tx,y:ty,vx:Math.cos(a)*v-sp*w*.3,vy:Math.sin(a)*v+sp*h*.15,l,ml:l,r:2+Math.random()*2,c:'',g:0,k:1})}}
+  for(let i=L.parts.length-1;i>=0;i--){
+    const p=L.parts[i];p.l-=dt;if(p.l<=0){L.parts.splice(i,1);continue}
+    p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=p.g*dt;const f=1-p.l/p.ml;
+    if(p.k){c.globalAlpha=(1-f)*.85;c.fillStyle=f<.25?'#ffe08a':f<.55?'#ff6a3d':'#6f8f97';c.beginPath();c.arc(p.x,p.y,p.r*(1+f*2.2),0,6.283);c.fill()}
+    else{c.globalAlpha=1-f;c.fillStyle=p.c;c.beginPath();c.arc(p.x,p.y,p.r,0,6.283);c.fill()}
+  }
+  c.globalAlpha=1;
+  if(L.ring){const g=L.ring;g.r+=dt*300;g.a-=dt*1.6;if(g.a<=0)L.ring=null;else{c.globalAlpha=g.a;c.strokeStyle='#ffd166';c.lineWidth=3;c.beginPath();c.arc(g.x,g.y,g.r,0,6.283);c.stroke();c.globalAlpha=1}}
+  if(L.ph!=='crash')rocket(c,L.hx,L.hy,ang,s,now,fly?1:.35);
+  c.restore();
+}
+const mo=$('#mo'),mb=$('#mb'),ms=$('#ms'),mbar=$('#mbar');let oB=null,oS=null,oC=null;
+function overlay(now){
+  let b,sm,cl;
+  if(L.ph==='wait'){const r=Math.max(0,L.end-now);b=(r/1000).toFixed(1)+'s';sm='Next launch in';cl='wait';mbar.style.transform='scaleX('+(r/WAIT).toFixed(3)+')'}
+  else if(L.ph==='fly'){b=fx(fl2(L.m));sm='';cl=L.m>=10?'fly hot':'fly'}
+  else{b=fx(L.cp);sm='Crashed at';cl='boom'}
+  if(b!==oB)mb.textContent=oB=b;
+  if(sm!==oS)ms.textContent=oS=sm;
+  if(cl!==oC)mo.className='mul '+(oC=cl);
+}
+
+/* Balloonatic */
+const RISK={easy:.04,med:.1,hard:.2,insane:.33},MAXN=20;
+const B={st:'idle',n:0,vis:0,bet:0,amt:10,risk:'med',hist:[],sc:1,v:0,ph:0,away:0,av:0,popped:false};
+const bln=$('#bln'),bbody=$('#bbody'),bknot=$('#bknot'),btxt=$('#btxt'),hdl=$('#hdl'),ndl=$('#ndl'),rays=$('#rays'),clouds=[...document.querySelectorAll('.cld')],ps=$('#ps'),fxl=$('#fxl'),bt=$('#bt');
+const bgo=$('#bgo'),bpump=$('#bpump'),bbank=$('#bbank'),bamt=$('#bamt'),bdn=$('#bdn'),bup=$('#bup'),bhalf=$('#bhalf'),bdbl=$('#bdbl'),rkb=[...document.querySelectorAll('.rk button')];
+const bm=n=>n<1?1:Math.floor(.97/Math.pow(1-RISK[B.risk],n)*100+1e-9)/100;
+function bcol(){const f=Math.min(1,B.vis/MAXN);return 'hsl('+Math.round((48-58*f+360)%360)+',95%,58%)'}
+function look(){const col=bcol();bbody.setAttribute('fill',col);bknot.setAttribute('fill',col);btxt.textContent=fx(B.st==='live'?bm(B.n):bm(B.vis))}
+function bRender(){
+  const live=B.st==='live',p=RISK[B.risk];
+  bgo.hidden=live;bpump.hidden=!live;bbank.hidden=!live;
+  bgo.querySelector('span').textContent=fmt(B.amt);
+  if(live){bbank.disabled=B.n<1;bbank.querySelector('span').textContent=B.n<1?'':fmt(pay(B.bet,bm(B.n)))}
+  $('#bpc').textContent=Math.round(p*100)+'% pop';
+  $('#bnx').textContent='Next '+fx(bm(Math.min(MAXN,(live?B.n:0)+1)));
+  [bamt,bdn,bup,bhalf,bdbl].forEach(e=>{e.disabled=live});
+  rkb.forEach(b=>{b.disabled=live;b.setAttribute('aria-pressed',String(b.dataset.r===B.risk))});
+  ndl.setAttribute('transform','rotate('+(-120+240*Math.min(B.n,MAXN)/MAXN).toFixed(1)+' 335 236)');
+  look();
+  $('#bh').innerHTML=B.hist.slice(0,12).map(h=>h.k==='p'?'<span class="p">Pop</span>':'<span>'+fx(h.m)+'</span>').join('');
+}
+function bFloat(t,k){bt.textContent=t;bt.className='bt';void bt.offsetWidth;bt.className='bt go '+(k||'')+(t.length>10?' sm':'');clearTimeout(bFloat.h);bFloat.h=setTimeout(()=>{bt.className='bt'},1250)}
+function star(n,R,r){let s='';for(let i=0;i<n*2;i++){const a=i*Math.PI/n-Math.PI/2,d=i%2?r:R;s+=(Math.cos(a)*d).toFixed(1)+','+(Math.sin(a)*d).toFixed(1)+' '}return s}
+const STAR=star(12,58,38);
+function popFx(){
+  B.popped=true;const col=bcol();bln.style.opacity='0';
+  ps.classList.remove('shake');void ps.offsetWidth;ps.classList.add('shake');
+  const cx=47.5,cy=((288-66*Math.max(.5,B.sc))/320*100).toFixed(1);
+  let h='';
+  for(let i=0;i<14;i++){const a=i/14*6.283+Math.random()*.4,d=70+Math.random()*90;h+='<i class="sh" style="left:'+cx+'%;top:'+cy+'%;background:'+col+';--dx:'+Math.round(Math.cos(a)*d)+'px;--dy:'+Math.round(Math.sin(a)*d)+'px;--r:'+Math.round(Math.random()*720-360)+'deg"></i>'}
+  h+='<div class="boom" style="left:'+cx+'%;top:'+cy+'%"><svg viewBox="-64 -64 128 128" aria-hidden="true"><polygon points="'+STAR+'"/></svg><b>Pop!</b></div>';
+  fxl.innerHTML=h;
+  clearTimeout(popFx.h);popFx.h=setTimeout(()=>{fxl.innerHTML='';if(B.popped){B.popped=false;B.vis=0;B.sc=0;B.v=0;bln.style.opacity='1';look()}},850);
+}
+function bBet(){
+  if(B.st==='live')return;
+  if(B.amt>S.bal+1e-9){bFloat('Out of credits','bad');SFX.no();return}
+  setBal(S.bal-B.amt);B.bet=B.amt;B.n=0;B.vis=0;B.st='live';B.popped=false;B.away=0;B.av=0;B.sc=Math.min(B.sc,.35);B.v=0;
+  clearTimeout(popFx.h);fxl.innerHTML='';bln.style.opacity='1';SFX.bet();bRender();
+}
+function bPump(){
+  if(B.st!=='live')return;
+  hdl.classList.remove('push');void hdl.getBoundingClientRect();hdl.classList.add('push');
+  if(rng()<RISK[B.risk]){const lost=B.bet;B.hist.unshift({k:'p'});B.bet=0;B.st='idle';B.n=0;popFx();SFX.pop();buzz(140);bFloat('Pop! −'+fmt(lost),'bad');bRender();return}
+  B.n++;B.vis=B.n;B.v+=2.2;SFX.pump(B.n);
+  if(B.n>=MAXN){bBank();return}
+  bRender();
+}
+function bBank(){
+  if(B.st!=='live'||B.n<1)return;
+  const m=bm(B.n),w=pay(B.bet,m);setBal(S.bal+w);B.hist.unshift({k:'w',m});B.bet=0;B.st='idle';B.vis=B.n;B.n=0;B.av=80;B.away=.01;
+  SFX.bank();bFloat('+'+fmt(w),'win');bRender();
+}
+function drawPop(dt,now){
+  if(!RM){
+    rays.setAttribute('transform','rotate('+((now/90)%360).toFixed(1)+' 352 50)');
+    clouds.forEach(g=>{const x=((now/1000*(+g.dataset.s)+(+g.dataset.o))%560)-100;g.setAttribute('transform','translate('+x.toFixed(1)+' '+g.dataset.y+')')});
+  }
+  const live=B.st==='live',p=RISK[B.risk];
+  const T=B.popped?0:1+B.vis*.06,a=230*(T-B.sc)-12*B.v;B.v+=a*dt;B.sc+=B.v*dt;
+  if(B.av>0){B.av+=650*dt;B.away+=B.av*dt;if(B.away>480){B.away=0;B.av=0;B.vis=0;B.sc=0;B.v=0;look()}}
+  const amp=RM?0:live?.8+B.n*.4+p*7:1.4,spd=live?2.2+B.n*.3+p*9:1.3;
+  B.ph+=spd*dt;const rot=Math.sin(B.ph)*amp-(B.away>0?Math.min(14,B.away/18):0);
+  bln.setAttribute('transform','translate(190 '+(288-B.away).toFixed(1)+') rotate('+rot.toFixed(2)+') scale('+Math.max(0,B.sc).toFixed(3)+')');
+}
+bgo.addEventListener('click',bBet);bpump.addEventListener('click',bPump);bbank.addEventListener('click',bBank);
+bdn.addEventListener('click',()=>{B.amt=stepVal(B.amt,-1);bamt.value=fmt(B.amt);bRender()});
+bup.addEventListener('click',()=>{B.amt=stepVal(B.amt,1);bamt.value=fmt(B.amt);bRender()});
+bhalf.addEventListener('click',()=>{B.amt=clampAmt(B.amt/2);bamt.value=fmt(B.amt);bRender()});
+bdbl.addEventListener('click',()=>{B.amt=clampAmt(B.amt*2);bamt.value=fmt(B.amt);bRender()});
+bamt.addEventListener('change',()=>{const v=num(bamt.value);if(isFinite(v))B.amt=clampAmt(v);bamt.value=fmt(B.amt);bRender()});
+rkb.forEach(b=>b.addEventListener('click',()=>{if(B.st==='live')return;B.risk=b.dataset.r;bRender()}));
+
+/* loop, snapshot, boot */
+let visL=true,visB=true,last=0;
+const ioVis=new IntersectionObserver(es=>es.forEach(e=>{if(e.target.id==='lift')visL=e.isIntersecting;else visB=e.isIntersecting}));
+ioVis.observe($('#lift'));ioVis.observe($('#pop'));
+function loop(now){
+  const dt=Math.min(.05,Math.max(0,(now-(last||now))/1000));last=now;
+  stepLift(now);
+  if(visL){drawLift(dt,now);overlay(now)}
+  if(visB)drawPop(dt,now);
+  requestAnimationFrame(loop);
+}
+function inflight(){let t=0;slots.forEach(s=>{if(s.st==='in'||s.st==='queued')t+=s.bet});if(B.st==='live')t+=B.bet;return t}
+function snap(){return{bal:r2(S.bal+inflight()),snd:S.snd,la:slots.map(s=>({a:s.amt,ac:s.ac,at:s.at})),ba:B.amt,br:B.risk,lh:L.hist.slice(0,24),bh:B.hist.slice(0,12)}}
+function start(d){
+  d=d&&typeof d==='object'?d:{};
+  if(typeof d.bal==='number'&&isFinite(d.bal))S.bal=d.bal;
+  setBal(S.bal);if(d.snd===false)setSnd(false);
+  if(Array.isArray(d.la))d.la.forEach((x,i)=>{const s=slots[i];if(!s||!x)return;if(x.a>0)s.amt=clampAmt(+x.a);s.ac=!!x.ac;if(x.at>1)s.at=Math.min(1000,r2(+x.at))});
+  if(d.ba>0)B.amt=clampAmt(+d.ba);
+  if(RISK[d.br])B.risk=d.br;
+  const lh=Array.isArray(d.lh)?d.lh.filter(v=>typeof v==='number'&&isFinite(v)&&v>=1):[];
+  L.hist=lh.length?lh.slice(0,24):Array.from({length:18},crashPt);
+  if(Array.isArray(d.bh))B.hist=d.bh.filter(h=>h&&(h.k==='p'||(h.k==='w'&&typeof h.m==='number'&&isFinite(h.m)))).slice(0,12);
+  slots.forEach(s=>{s.e.amt.value=fmt(s.amt);s.e.ac.checked=s.ac;s.e.at.value=s.at.toFixed(2);s.e.ab.checked=false});
+  bamt.value=fmt(B.amt);
+  renderHist();bRender();
+  const now=performance.now();L.cp=crashPt();genPlayers();
+  if(L.cp>=1.5){L.ph='fly';L.t0=now-Math.min(Math.log(L.cp)/K*.45,4)*1000}else startWait(now-2500);
+  renderSlots();lsize();requestAnimationFrame(loop);
+}
+const H=window.claude&&window.claude.hot;
+if(H&&typeof H.snapshot==='function')H.snapshot(snap);
+if(H&&typeof H.ready==='function')H.ready(start);else start((H&&H.data)||{});
+}
+</script>
+</body>
+</html>
